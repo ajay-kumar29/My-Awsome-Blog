@@ -1,0 +1,48 @@
+{% extends "base.html" %} {% load static %} {% block title %} Blog Search Page
+{%endblock title %} {% block blogactive %} active {% endblock blogactive %}
+{%block body %} {% load humanize %} {% if allblogposts|length < 1 %}
+<div class="container mt-2">
+  <h5>No Search Results Found</h5>
+  <p>Your Search query: <b>{{query}}</b> didn't match any documents.</p>
+  <p>Suggestions:</p>
+  <p></p>
+  <ul>
+    <li>Try different keywords</li>
+  </ul>
+</div>
+
+{% else %}
+<div class="container d-flex justify-content-center">
+  <h1>Search Results:</h1>
+</div>
+
+{% endif %} {% for blog in allblogposts %}
+<div class="container">
+  <div class="card mt-3 w-70" style="margin-left: 50px">
+    <div class="row g-0">
+      <div class="col-md-4 p-3" style="height: 200px; width: 270px;">
+        <img
+          style="height: 100%; width: 100%"
+          src="{{blog.blogImage.url}}"
+          class="img-fluid rounded-start"
+          alt="..."
+        />
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <p class="m-0"><b>{{blog.blogAuthor}}</b></p>
+          <p>{{blog.blogUpdatedTime}}</p>
+          <h4 class="card-title">{{blog.blogTitle}}</h4>
+          <p class="card-text mb-0">{{blog.blogContent|slice:"0:200"}}...</p>
+          <a href="{% url  'blogPosts' blog.blogId %}">Read more..</a>
+          <p class="card-text">
+            <small class="text-body-secondary"
+              >{{blog.blogUpdatedTime|naturaltime}}</small
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %} {%endblock body %}

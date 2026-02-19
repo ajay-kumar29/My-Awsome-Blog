@@ -1,0 +1,85 @@
+{% extends "base.html" %} {% load static %} {% block title %} Blog Page
+{%endblock title %} {% block blogactive %} active {% endblock blogactive %}
+{%block body %} {% load humanize %}
+
+<div class="container-fluid text-light bg-dark mt-1">
+  <h1 class="font_0 wixui-rich-text__text" style="line-height: normal; text-align: center; font-size: 70px">
+    <span style="letter-spacing: normal" class="wixui-rich-text__text"><span
+        class="color_36 wixui-rich-text__text">Latest Blog Posts</span></span>
+  </h1>
+</div>
+
+<!-- Create blog Button trigger modal -->
+<div class="container-fluid pt-1 d-flex justify-content-center">
+  <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#createBlogModal">
+    Create Blog
+  </button>
+</div>
+
+<!-- Create blog Modal -->
+<div class="modal fade" id="createBlogModal" tabindex="-1" aria-labelledby="createBlogModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="createBlogModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Create Blog form.... -->
+        <form method="post" enctype="multipart/form-data" action="{% url 'blogCreate'%}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="blogAuthor" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="blogAuthor" aria-describedby="emailHelp" name="blogAuthor"
+              placeholder="Enter Your Name" />
+          </div>
+          <div class="mb-3">
+            <label for="blogTitle" class="form-label">Title</label>
+            <input type="text" class="form-control" id="blogTitle" name="blogTitle" placeholder="Title for the Blog" />
+          </div>
+          <div class="mb-3">
+            <label for="blogImage" class="form-label">Upload Blog Image</label>
+            <input type="file" class="form-control" id="blogImage" name="blogImage" />
+          </div>
+          <div class="form-floating">
+            <textarea class="form-control" id="blogContent" style="height: 500px" name="blogContent"></textarea>
+            <label for="blogContent">Write your Blog Content here..</label>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Close
+            </button>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% for blog in allblogposts %}
+<div class="container">
+  <div class="card mt-3 w-70" style="margin-left: 50px">
+    <div class="row g-0">
+      <div class="col-md-4 p-3" style="height: 200px;width: 270px;">
+        {% if blog.blogImage %}
+        <img style="height: 100%;width: 100%" src="{{ blog.blogImage.url }}" class="img-fluid rounded-start"
+          alt="..." />
+          {% endif %}
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <p class="m-0"><b>{{blog.blogAuthor}}</b></p>
+          <p>{{blog.blogUpdatedTime}}</p>
+          <h4 class="card-title">{{blog.blogTitle}}</h4>
+          <p class="card-text mb-0">{{blog.blogContent|slice:"0:200"}}...</p>
+          <a href="{% url  'blogPosts' blog.blogId %}">Read more..</a>
+          <p class="card-text">
+            <small class="text-body-secondary">{{blog.blogUpdatedTime|naturaltime}}</small>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %} {% endblock body %}
